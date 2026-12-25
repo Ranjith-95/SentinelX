@@ -1,1 +1,175 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SentinelX X | Security Assessment</title><link rel="stylesheet" href="/assets/style.css"></head><body><aside class="sidebar"><div class="brand"><span class="logo">S</span><div><b>SENTINELX</b><small>SECURITY PLATFORM</small></div></div><nav><a class="active">▦ &nbsp; Overview</a><a href="#scan">⌕ &nbsp; New assessment</a><a href="#history">◷ &nbsp; Scan history</a><a href="#findings">⚑ &nbsp; Findings</a></nav><div class="sidefoot"><span class="dot"></span> LOCAL LAB MODE <small>Scope locked to loopback</small></div></aside><main><header><div><p class="eyebrow">SECURITY OPERATIONS / OVERVIEW</p><h1>Assessment Console</h1><p class="muted">Continuous web & API security assessment for authorized local labs.</p></div><div class="status"><span class="dot"></span> SYSTEM READY</div></header><section class="stats"><article><small>ASSESSMENTS</small><strong id="total">—</strong><span>Stored locally</span></article><article><small>LAST RISK SCORE</small><strong id="risk">—</strong><span>Heuristic / 100</span></article><article><small>PAGES ANALYSED</small><strong id="pages">—</strong><span>Latest assessment</span></article><article><small>PLATFORM STATUS</small><strong class="online">ONLINE</strong><span>API responding</span></article></section><section class="panel" id="scan"><div class="panelhead"><div><p class="eyebrow">01 / TARGET ASSESSMENT</p><h2>Start a security assessment</h2><p class="muted">Only localhost and loopback IP addresses are accepted.</p></div><span class="tag">PASSIVE + METADATA</span></div><form id="scanform"><label for="target">LOCAL TARGET URL</label><div class="scanrow"><input id="target" type="url" placeholder="http://127.0.0.1:3000" required><button id="scanbtn">Run assessment <span>→</span></button></div><p class="hint">Use a lab application you own or are explicitly authorized to test. No exploit payloads are sent.</p></form><div id="progress" class="progress hidden"><div class="spinner"></div><span>Discovering pages and reviewing security configuration…</span></div><div id="error" class="error hidden"></div></section><section class="results hidden" id="results"><div class="resulttop"><div><p class="eyebrow">02 / ASSESSMENT RESULTS</p><h2 id="resulttitle">Latest assessment</h2></div><div class="actions"><a id="jsonlink" class="ghost">Export JSON</a><a id="pdflink" class="ghost">Export PDF</a></div></div><div class="resultstats"><div><small>RISK SCORE</small><strong id="score">0</strong><span>Heuristic, not CVSS</span></div><div><small>PAGES SCANNED</small><strong id="pagecount">0</strong></div><div><small>FINDINGS</small><strong id="findingcount">0</strong></div><div><small>API SPECS</small><strong id="apicount">0</strong></div></div><div class="panel"><div class="panelhead"><div><h2>Findings register</h2><p class="muted">Evidence and remediation guidance</p></div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="high">High</button><button class="filter" data-filter="medium">Medium</button><button class="filter" data-filter="low">Low</button></div></div><div id="findings" class="findinglist"></div></div></section><section class="panel" id="history"><div class="panelhead"><div><p class="eyebrow">03 / HISTORY</p><h2>Recent assessments</h2></div><button class="ghost" id="refresh">Refresh ↻</button></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>TARGET</th><th>DATE</th><th>PAGES</th><th>RISK</th></tr></thead><tbody id="historyrows"><tr><td colspan="5" class="muted">No assessments yet.</td></tr></tbody></table></div></section><footer>SentinelX X · Educational security tooling · Loopback-only scope · Findings require manual validation.</footer></main><script src="/assets/app.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SentinelX X | Security Assessment</title>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">S</span>
+      <div>
+        <b>SENTINELX</b>
+        <small>SECURITY PLATFORM</small>
+      </div>
+    </div>
+
+    <nav>
+      <a class="active">▦ &nbsp; Overview</a>
+      <a href="#scan">⌕ &nbsp; New assessment</a>
+      <a href="#history">◷ &nbsp; Scan history</a>
+      <a href="#findings">⚑ &nbsp; Findings</a>
+    </nav>
+
+    <div class="sidefoot">
+      <span class="dot"></span> LOCAL LAB MODE
+      <small>Scope locked to loopback</small>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">SECURITY OPERATIONS / OVERVIEW</p>
+        <h1>Assessment Console</h1>
+        <p class="muted">
+          Continuous web & API security assessment for authorized local labs.
+        </p>
+      </div>
+      <div class="status">
+        <span class="dot"></span> SYSTEM READY
+      </div>
+    </header>
+
+    <section class="stats">
+      <article>
+        <small>ASSESSMENTS</small>
+        <strong id="total">—</strong>
+        <span>Stored locally</span>
+      </article>
+      <article>
+        <small>LAST RISK SCORE</small>
+        <strong id="risk">—</strong>
+        <span>Heuristic / 100</span>
+      </article>
+      <article>
+        <small>PAGES ANALYSED</small>
+        <strong id="pages">—</strong>
+        <span>Latest assessment</span>
+      </article>
+      <article>
+        <small>PLATFORM STATUS</small>
+        <strong class="online">ONLINE</strong>
+        <span>API responding</span>
+      </article>
+    </section>
+
+    <section class="panel" id="scan">
+      <div class="panelhead">
+        <div>
+          <p class="eyebrow">01 / TARGET ASSESSMENT</p>
+          <h2>Start a security assessment</h2>
+          <p class="muted">
+            Only localhost and loopback IP addresses are accepted.
+          </p>
+        </div>
+        <span class="tag">PASSIVE + METADATA</span>
+      </div>
+
+      <form id="scanform">
+        <label for="target">LOCAL TARGET URL</label>
+        <div class="scanrow">
+          <input id="target" type="url"
+            placeholder="http://127.0.0.1:3000" required>
+          <button id="scanbtn">
+            Run assessment <span>→</span>
+          </button>
+        </div>
+        <p class="hint">
+          Use a lab application you own or are explicitly authorized to test.
+          No exploit payloads are sent.
+        </p>
+      </form>
+
+      <div id="progress" class="progress hidden">
+        <div class="spinner"></div>
+        <span>Discovering pages and reviewing security configuration…</span>
+      </div>
+
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <section class="results hidden" id="results">
+      <div class="resulttop">
+        <div>
+          <p class="eyebrow">02 / ASSESSMENT RESULTS</p>
+          <h2 id="resulttitle">Latest assessment</h2>
+        </div>
+        <div class="actions">
+          <a id="jsonlink" class="ghost">Export JSON</a>
+          <a id="pdflink" class="ghost">Export PDF</a>
+        </div>
+      </div>
+
+      <div class="resultstats">
+        <div><small>RISK SCORE</small><strong id="score">0</strong><span>Heuristic, not CVSS</span></div>
+        <div><small>PAGES SCANNED</small><strong id="pagecount">0</strong></div>
+        <div><small>FINDINGS</small><strong id="findingcount">0</strong></div>
+        <div><small>API SPECS</small><strong id="apicount">0</strong></div>
+      </div>
+
+      <div class="panel">
+        <div class="panelhead">
+          <div>
+            <h2>Findings register</h2>
+            <p class="muted">Evidence and remediation guidance</p>
+          </div>
+          <div class="filters">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="high">High</button>
+            <button class="filter" data-filter="medium">Medium</button>
+            <button class="filter" data-filter="low">Low</button>
+          </div>
+        </div>
+        <div id="findings" class="findinglist"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="history">
+      <div class="panelhead">
+        <div>
+          <p class="eyebrow">03 / HISTORY</p>
+          <h2>Recent assessments</h2>
+        </div>
+        <button class="ghost" id="refresh">Refresh ↻</button>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>TARGET</th><th>DATE</th>
+              <th>PAGES</th><th>RISK</th>
+            </tr>
+          </thead>
+          <tbody id="historyrows">
+            <tr><td colspan="5" class="muted">No assessments yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      SentinelX X · Educational security tooling · Loopback-only scope ·
+      Findings require manual validation.
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
